@@ -84,11 +84,11 @@ weekly_bar=$(make_bar "$weekly_int")
 echo "⚡ ${session_int}% | color=${session_color}"
 echo "---"
 
-# 5hr row: bar  98%  ·  resets 20m
-echo "${session_bar}  ${session_int}%  ·  ${reset_str} | font=Menlo size=12 color=${session_color}"
+# Session row: Session  bar  98%  ·  resets 20m
+printf 'Session  %s  %s%%  ·  %s | font=Menlo size=12 color=%s\n' "$session_bar" "$session_int" "$reset_str" "$session_color"
 
-# Weekly row: bar  30%  ·  2d 4h
-echo "${weekly_bar}  ${weekly_int}%  ·  ${weekly_reset_str} | font=Menlo size=12 color=${weekly_color}"
+# Weekly row: Weekly   bar  30%  ·  2d 4h
+printf 'Weekly   %s  %s%%  ·  %s | font=Menlo size=12 color=%s\n' "$weekly_bar" "$weekly_int" "$weekly_reset_str" "$weekly_color"
 
 echo "---"
 echo "Refresh | refresh=true"

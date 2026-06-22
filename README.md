@@ -114,8 +114,8 @@ If you would rather set things up manually, or the one-line installer fails part
 7. **Symlink the plugin into the plugin folder** and make sure it is executable:
 
    ```bash
-   ln -sf "$(pwd)/plugins/claude-mac-bar.5m.sh" ~/Documents/SwiftBar/claude-mac-bar.5m.sh
-   chmod +x plugins/claude-mac-bar.5m.sh fetch-usage.sh
+   ln -sf "$(pwd)/plugins/claude-mac-bar.1m.sh" ~/Documents/SwiftBar/claude-mac-bar.1m.sh
+   chmod +x plugins/claude-mac-bar.1m.sh fetch-usage.sh
    ```
 
 8. **Launch SwiftBar** from your Applications folder (or run `open -a SwiftBar`). Grant it permission to run if macOS prompts you.
@@ -124,7 +124,7 @@ If you would rather set things up manually, or the one-line installer fails part
 
 ## How it works
 
-`plugins/claude-mac-bar.5m.sh` is a SwiftBar plugin. SwiftBar runs it every 5 minutes and renders its stdout as a menu bar item. The plugin calls the Anthropic usage API (with a 3-minute local cache to stay well within rate limits) and displays your 5-hour session and weekly utilization. Your OAuth token is read from the macOS Keychain automatically, so there are no API keys to manage.
+`plugins/claude-mac-bar.1m.sh` is a SwiftBar plugin. SwiftBar runs it every minute and renders its stdout as a menu bar item. The plugin calls the Anthropic usage API (with a 3-minute local cache to stay well within rate limits) and displays your 5-hour session and weekly utilization. Your OAuth token is read from the macOS Keychain automatically, so there are no API keys to manage.
 
 ## File layout
 
@@ -132,14 +132,14 @@ If you would rather set things up manually, or the one-line installer fails part
 claude-usage-menubar/
 - fetch-usage.sh              Anthropic usage API fetcher and cache logic
 - plugins/
-  - claude-mac-bar.5m.sh      SwiftBar plugin (symlinked into ~/Documents/SwiftBar)
+  - claude-mac-bar.1m.sh      SwiftBar plugin (symlinked into ~/Documents/SwiftBar)
 - install.sh                  one-line installer
 - README.md
 ```
 
 ## Customization
 
-Edit the color thresholds in the `usage_color` function in `plugins/claude-mac-bar.5m.sh`. They apply to both the session and weekly rows:
+Edit the color thresholds in the `usage_color` function in `plugins/claude-mac-bar.1m.sh`. They apply to both the session and weekly rows:
 
 ```bash
 usage_color() {

@@ -2,9 +2,9 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_SRC="${REPO_DIR}/plugins/claude-mac-bar.5m.sh"
+PLUGIN_SRC="${REPO_DIR}/plugins/claude-mac-bar.1m.sh"
 SWIFTBAR_PLUGINS="$HOME/Documents/SwiftBar"
-PLUGIN_LINK="${SWIFTBAR_PLUGINS}/claude-mac-bar.5m.sh"
+PLUGIN_LINK="${SWIFTBAR_PLUGINS}/claude-mac-bar.1m.sh"
 
 echo ""
 echo "⚡ claude-mac-bar installer"
@@ -30,7 +30,7 @@ if [[ -L "$PLUGIN_LINK" ]]; then
 fi
 ln -s "$PLUGIN_SRC" "$PLUGIN_LINK"
 chmod +x "$PLUGIN_SRC"
-echo "  ✓ Symlinked claude.5m.sh"
+echo "  ✓ Symlinked claude-mac-bar.1m.sh"
 
 # 4. Point SwiftBar at the plugin folder
 defaults write com.ameba.SwiftBar PluginDirectory "$SWIFTBAR_PLUGINS"
